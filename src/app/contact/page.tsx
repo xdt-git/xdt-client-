@@ -13,13 +13,12 @@ import GitHubQr from "src/shareds/SVG/QR-code/github";
 import SteamQr from "src/shareds/SVG/QR-code/steam";
 import Steam2Qr from "src/shareds/SVG/QR-code/steam2";
 import DiscordQr from "src/shareds/SVG/QR-code/discord";
-
+import DiscordSvg from "src/shareds/SVG/global/discord";
 import TgChannelQR from "src/shareds/SVG/QR-code/tg-channel";
 import Telegram from "src/shareds/SVG/global/telegram";
 import GitHubSVG from "src/shareds/SVG/global/github";
 import LinkedIn from "src/shareds/SVG/global/linked-in";
 import SteamSvg from "src/shareds/SVG/global/steam";
-import DiscordSvg from "src/shareds/SVG/global/discord";
 
 const ProjectPage: React.FC = () => {
     const cardData = [

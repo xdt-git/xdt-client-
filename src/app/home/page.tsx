@@ -17,7 +17,7 @@ import ArrowAnimation from "src/widgets/home/left-button-container";
 import RightAnimation from "src/widgets/home/animation";
 
 const HomePage: React.FC = () => {
-    const titleText = ["Frontend", "develober"];
+    const titleText = ["Frontend", "developer"];
     const subtitle = [
         "Создаю интерфейсы, которые работают просто и выглядят стильно."
     ];
