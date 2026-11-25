@@ -4,11 +4,12 @@ export const white: string = "var(--color-text)";
 export const currentWhite: string = "var(--color-text)";
 
 export const yellow: string = "rgba(229, 234, 72, 1)";
-export const yellowGradient: string = "rgba(229, 234, 72, 0.25)";
+/** Neon edge of round buttons; a neutral shadow in the light theme (globals.css). */
+export const yellowGradient: string = "var(--glow-yellow)";
 export const green: string = "rgba(69, 226, 55, 1)";
 export const greenOpasity = "rgba(134, 161, 131, 0.3)";
 export const paleGreen = "rgba(59, 84, 71,0.9)";
-export const greenGradient: string = "rgba(69, 226, 55, 0.25)";
+export const greenGradient: string = "var(--glow-green)";
 
 export const blue: string = "rgba(64, 0, 255, 1)";
 export const pink: string = "rgba(255, 0, 251, 1)";

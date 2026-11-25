@@ -2,7 +2,10 @@
 
 import React, { useId } from "react";
 import styled from "styled-components";
-import { green, yellow } from "../Const/colors";
+
+/** Theme colors of the lines (globals.css): pale neon on dark, deeper tones on light. */
+const yellow = "var(--line-yellow)";
+const green = "var(--line-green)";
 
 /**
  * Soft neon lines behind every page, drawn in one 1920×1080 frame that stretches to
@@ -144,7 +147,7 @@ export const BackgroundLines: React.FC<{ variant: BackgroundVariant }> = ({ vari
                                 y2={y2}
                             >
                                 {stops.map(([offset, color]) => (
-                                    <stop key={offset} offset={offset} stopColor={color} />
+                                    <stop key={offset} offset={offset} style={{ stopColor: color }} />
                                 ))}
                             </linearGradient>
                             {/* A region far wider than the frame, so the blur is never cut off. */}

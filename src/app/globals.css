@@ -26,17 +26,30 @@
     --color-card: #1a1a1a;
     --color-border: rgba(255, 255, 255, 0.15);
     --color-accent: #00ff00;
+    --color-card-shadow: rgba(69, 226, 55, 0.15);
+    /* Background lines and the neon edge of round buttons. */
+    --line-yellow: #e5ea48;
+    --line-green: #45e237;
+    --glow-yellow: rgba(229, 234, 72, 0.25);
+    --glow-green: rgba(69, 226, 55, 0.25);
     color-scheme: dark;
 }
 
 :root[data-theme="light"] {
     --color-bg: #f3f5ee;
     --color-text: rgba(24, 26, 22, 1);
-    --color-surface: rgba(18, 18, 23, 0.08);
+    --color-surface: rgba(255, 255, 255, 0.72);
     --color-card: #ffffff;
     --color-border: rgba(18, 18, 23, 0.15);
     /* Darker green: #00ff00 is unreadable on a light background. */
     --color-accent: #1f9d16;
+    --color-card-shadow: rgba(18, 18, 23, 0.1);
+    /* Deeper tones: the dark theme's pale yellow-green vanishes on a light background. */
+    --line-yellow: #d9c400;
+    --line-green: #1fb31a;
+    /* A soft shadow instead of the neon edge. */
+    --glow-yellow: rgba(18, 18, 23, 0.1);
+    --glow-green: rgba(18, 18, 23, 0.1);
     color-scheme: light;
 }
 

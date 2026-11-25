@@ -1,11 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
+import { AnimatePresence, easeOut, motion } from "framer-motion";
 import styled from "styled-components";
-import { currentWhite } from "src/shareds/Const/colors";
+import { currentWhite, green, yellow } from "src/shareds/Const/colors";
+import { Title } from "src/shareds/Ui-Kit/title";
 import { BackgroundLines } from "src/shareds/Ui-Kit/background-lines";
 import HtmlIcon from "src/shareds/SVG/skills/html-icon";
-// Импорты SVG иконок
 import CssIcon from "src/shareds/SVG/skills/css-icon";
 import JsIcon from "src/shareds/SVG/skills/js-icon";
 import ScssIcon from "src/shareds/SVG/skills/scss-icon";
@@ -26,345 +27,452 @@ import FigmaIcon from "src/shareds/SVG/skills/figma-icon";
 import ViteIcon from "src/shareds/SVG/skills/vite-icon";
 import WebpackIcon from "src/shareds/SVG/skills/webpack-icon";
 
-const tabs = ["project", "skills"];
+type SkillIcon = typeof HtmlIcon;
+
+type SkillGroup =
+    | "Языки"
+    | "Frontend"
+    | "Стилизация"
+    | "Сборщики"
+    | "Backend"
+    | "Инструменты";
+
+type Tab = "projects" | "skills";
+
+const TABS: { id: Tab; label: string }[] = [
+    { id: "projects", label: "Projects" },
+    { id: "skills", label: "Skills" }
+];
 
 const projects = [
     {
         id: 1,
         title: "NightReel",
+        tagline: "Трекер фильмов, сериалов, аниме и дорам",
         description:
-            "Трекер фильмов, сериалов, аниме и дорам: библиотека со статусами и оценками, каталог из TMDB с рейтингами IMDb и Шикимори, лента друзей, лайки, комментарии и уведомления.",
+            "Библиотека со статусами и оценками, каталог из TMDB с рейтингами IMDb и Шикимори, случайный выбор по категориям, лента друзей, лайки, комментарии и уведомления. Вход по почте или через Google.",
         stack: ["React", "TypeScript", "TanStack Query", "Node.js", "Express", "PostgreSQL", "Docker"],
+        preview: "/images/nightreel-preview.webp",
         link: "https://nightreel.app"
     }
 ];
 
-const mockSkills = [
-    // Базовые технологии
-    { id: 1, name: "HTML5", icon: HtmlIcon },
-    { id: 2, name: "CSS3", icon: CssIcon },
-    { id: 3, name: "JavaScript", icon: JsIcon },
-    //Языки
-    { id: 4, name: "TypeScript", icon: TsIcon },
-    //Стили
-    { id: 5, name: "SCSS/SASS", icon: ScssIcon },
-    { id: 6, name: "Styled Components", icon: StyledComponentsIcon },
-    { id: 7, name: "Bootstrap", icon: BootstrapIcon },
-    { id: 8, name: "Tailwind CSS", icon: TailwindIcon },
-    //Фронтенд
-    { id: 9, name: "React", icon: ReactIcon },
-    { id: 10, name: "React Native", icon: ReactNativeIcon },
-    { id: 11, name: "Electron", icon: ElectronIcon },
-    { id: 12, name: "Next.js", icon: NextJsIcon },
-    //Сборщики
-    { id: 13, name: "Vite", icon: ViteIcon },
-    { id: 14, name: "Webpack", icon: WebpackIcon },
-    // Бэкенд
-    { id: 15, name: "Node.js", icon: NodeIcon },
-    { id: 16, name: "Express", icon: ExpressJsIcon },
-    { id: 17, name: "NestJS", icon: NestIcon },
-    // Инструменты
-    { id: 18, name: "Git", icon: GitIcon },
-    { id: 19, name: "Docker", icon: DockerIcon },
-    { id: 20, name: "Figma", icon: FigmaIcon }
+/** The skills themselves are unchanged; each now names its group. */
+const skills: { id: number; name: string; icon: SkillIcon; group: SkillGroup }[] = [
+    { id: 1, name: "HTML5", icon: HtmlIcon, group: "Языки" },
+    { id: 2, name: "CSS3", icon: CssIcon, group: "Языки" },
+    { id: 3, name: "JavaScript", icon: JsIcon, group: "Языки" },
+    { id: 4, name: "TypeScript", icon: TsIcon, group: "Языки" },
+    { id: 5, name: "SCSS/SASS", icon: ScssIcon, group: "Стилизация" },
+    { id: 6, name: "Styled Components", icon: StyledComponentsIcon, group: "Стилизация" },
+    { id: 7, name: "Bootstrap", icon: BootstrapIcon, group: "Стилизация" },
+    { id: 8, name: "Tailwind CSS", icon: TailwindIcon, group: "Стилизация" },
+    { id: 9, name: "React", icon: ReactIcon, group: "Frontend" },
+    { id: 10, name: "React Native", icon: ReactNativeIcon, group: "Frontend" },
+    { id: 11, name: "Electron", icon: ElectronIcon, group: "Frontend" },
+    { id: 12, name: "Next.js", icon: NextJsIcon, group: "Frontend" },
+    { id: 13, name: "Vite", icon: ViteIcon, group: "Сборщики" },
+    { id: 14, name: "Webpack", icon: WebpackIcon, group: "Сборщики" },
+    { id: 15, name: "Node.js", icon: NodeIcon, group: "Backend" },
+    { id: 16, name: "Express", icon: ExpressJsIcon, group: "Backend" },
+    { id: 17, name: "NestJS", icon: NestIcon, group: "Backend" },
+    { id: 18, name: "Git", icon: GitIcon, group: "Инструменты" },
+    { id: 19, name: "Docker", icon: DockerIcon, group: "Инструменты" },
+    { id: 20, name: "Figma", icon: FigmaIcon, group: "Инструменты" }
 ];
 
+const GROUPS: SkillGroup[] = ["Языки", "Frontend", "Стилизация", "Сборщики", "Backend", "Инструменты"];
+
+const fadeUp = {
+    hidden: { opacity: 0, y: 16 },
+    visible: (index: number) => ({
+        opacity: 1,
+        y: 0,
+        transition: { duration: 0.4, delay: index * 0.04, ease: easeOut }
+    })
+};
+
 const ProjectPage: React.FC = () => {
-    const [activeTab, setActiveTab] = useState<"projects" | "skills">(
-        "projects"
-    );
+    const [activeTab, setActiveTab] = useState<Tab>("projects");
 
     return (
         <PageContainer>
             <BackgroundLines variant='projects' />
 
-            {/* Верхняя плашка с табами */}
-            <TabsContainer>
-                <Tab
-                    $active={activeTab === "projects"}
-                    onClick={() => setActiveTab("projects")}
-                >
-                    {tabs[0]}
-                </Tab>
-                <Tab
-                    $active={activeTab === "skills"}
-                    onClick={() => setActiveTab("skills")}
-                >
-                    {tabs[1]}
-                </Tab>
+            <Intro>
+                <Title text={activeTab === "projects" ? "Projects" : "Skills"} isGradient />
+                <Lead>
+                    {activeTab === "projects"
+                        ? "Сайты и приложения, которые я довёл до продакшена."
+                        : "Технологии, с которыми работаю каждый день."}
+                </Lead>
+            </Intro>
+
+            {/* Переключатель с подсветкой, которая переезжает между вкладками */}
+            <TabsContainer role='tablist' aria-label='Раздел'>
+                {TABS.map(tab => (
+                    <Tab
+                        key={tab.id}
+                        role='tab'
+                        aria-selected={activeTab === tab.id}
+                        $active={activeTab === tab.id}
+                        onClick={() => setActiveTab(tab.id)}
+                    >
+                        {activeTab === tab.id && (
+                            <TabHighlight layoutId='tab-highlight' transition={{ duration: 0.3 }} />
+                        )}
+                        <TabLabel>{tab.label}</TabLabel>
+                    </Tab>
+                ))}
             </TabsContainer>
 
-            {/* Контент в зависимости от активного таба */}
             <ContentContainer>
-                {activeTab === "projects" ? (
-                    <ProjectsGrid>
-                        {projects.map(project => (
-                            <ProjectCard key={project.id}>
-                                <ProjectContent>
-                                    <ProjectTitle>{project.title}</ProjectTitle>
-                                    <ProjectDescription>{project.description}</ProjectDescription>
-                                    <TechStack>
-                                        {project.stack.map(tech => (
-                                            <TechTag key={tech}>{tech}</TechTag>
-                                        ))}
-                                    </TechStack>
-                                    <ProjectLink
-                                        href={project.link}
-                                        target='_blank'
-                                        rel='noopener noreferrer'
-                                    >
-                                        Открыть сайт
-                                    </ProjectLink>
-                                </ProjectContent>
-                            </ProjectCard>
-                        ))}
-                    </ProjectsGrid>
-                ) : (
-                    <SkillsGrid>
-                        {mockSkills.map(skill => (
-                            <SkillCard key={skill.id}>
-                                <SkillIcon>
-                                    {React.createElement(skill.icon, {
-                                        width: "48px",
-                                        height: "48px"
-                                    })}
-                                </SkillIcon>
-                                <SkillName>{skill.name}</SkillName>
-                                <SkillCategory>
-                                    {getSkillCategory(skill.name)}
-                                </SkillCategory>
-                            </SkillCard>
-                        ))}
-                    </SkillsGrid>
-                )}
+                <AnimatePresence mode='wait'>
+                    {activeTab === "projects" ? (
+                        <motion.div
+                            key='projects'
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                        >
+                            <ProjectsList>
+                                {projects.map(project => (
+                                    <ProjectCard key={project.id}>
+                                        <PreviewLink
+                                            href={project.link}
+                                            target='_blank'
+                                            rel='noopener noreferrer'
+                                            tabIndex={-1}
+                                            aria-hidden='true'
+                                        >
+                                            <img
+                                                src={project.preview}
+                                                alt=''
+                                                width={960}
+                                                height={480}
+                                                loading='lazy'
+                                            />
+                                        </PreviewLink>
+                                        <ProjectContent>
+                                            <ProjectTitle>{project.title}</ProjectTitle>
+                                            <ProjectTagline>{project.tagline}</ProjectTagline>
+                                            <ProjectDescription>
+                                                {project.description}
+                                            </ProjectDescription>
+                                            <TechStack>
+                                                {project.stack.map(tech => (
+                                                    <TechTag key={tech}>{tech}</TechTag>
+                                                ))}
+                                            </TechStack>
+                                            <ProjectLink
+                                                href={project.link}
+                                                target='_blank'
+                                                rel='noopener noreferrer'
+                                            >
+                                                Открыть сайт →
+                                            </ProjectLink>
+                                        </ProjectContent>
+                                    </ProjectCard>
+                                ))}
+                            </ProjectsList>
+                        </motion.div>
+                    ) : (
+                        <motion.div
+                            key='skills'
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                        >
+                            <SkillGroups>
+                                {GROUPS.map(group => (
+                                    <SkillSection key={group}>
+                                        <GroupTitle>{group}</GroupTitle>
+                                        <SkillsGrid>
+                                            {skills
+                                                .filter(skill => skill.group === group)
+                                                .map((skill, index) => (
+                                                    <SkillCard
+                                                        key={skill.id}
+                                                        custom={index}
+                                                        initial='hidden'
+                                                        animate='visible'
+                                                        variants={fadeUp}
+                                                    >
+                                                        <SkillIconBox>
+                                                            {React.createElement(skill.icon, {
+                                                                width: "40px",
+                                                                height: "40px"
+                                                            })}
+                                                        </SkillIconBox>
+                                                        <SkillName>{skill.name}</SkillName>
+                                                    </SkillCard>
+                                                ))}
+                                        </SkillsGrid>
+                                    </SkillSection>
+                                ))}
+                            </SkillGroups>
+                        </motion.div>
+                    )}
+                </AnimatePresence>
             </ContentContainer>
         </PageContainer>
     );
-};
-
-// Функция для определения категории навыка
-const getSkillCategory = (skillName: string): string => {
-    if (["HTML5", "CSS3", "JavaScrip"].includes(skillName)) {
-        return "База";
-    }
-    if (
-        [
-            "CSS3",
-            "SCSS/SASS",
-            "Styled Components",
-            "Bootstrap",
-            "Tailwind CSS"
-        ].includes(skillName)
-    ) {
-        return "Стилизация";
-    }
-    if (["JavaScript", "TypeScript"].includes(skillName)) {
-        return "Языки";
-    }
-    if (["React", "React Native", "Electron", "Next.js"].includes(skillName)) {
-        return "Frontend";
-    }
-    if (["Node.js", "Express", "NestJS"].includes(skillName)) {
-        return "Backend";
-    }
-    if (["Git", "Docker", "Figma"].includes(skillName)) {
-        return "Инструменты";
-    }
-    if (["Vite", "Webpack"].includes(skillName)) {
-        return "Сборшики";
-    }
-    return "Другое";
 };
 
 /* ---------- СТИЛИ ---------- */
 const PageContainer = styled.div`
     position: relative;
     min-height: 100vh;
-    padding: clamp(16px, 3vw, 40px) clamp(16px, 3vw, 40px) 0;
+    padding: clamp(16px, 3vw, 40px) clamp(16px, 6vw, 120px) 80px;
     box-sizing: border-box;
-    background: var(--color-bg);
     color: ${currentWhite};
     overflow-x: hidden;
 `;
 
-const ContentContainer = styled.div`
+const Intro = styled.header`
     position: relative;
-    z-index: 20;
-    margin-top: 30px;
-    width: 100%;
-    min-height: 100vh;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: clamp(16px, 4vw, 48px);
+`;
+
+const Lead = styled.p`
+    margin: 0;
+    max-width: 640px;
+    font-size: clamp(16px, 1.5vw, 20px);
+    line-height: 1.5;
+    opacity: 0.75;
 `;
 
 const TabsContainer = styled.div`
     position: relative;
-    z-index: 20;
-    display: flex;
-    justify-content: space-evenly;
-    gap: 16px;
-    margin-top: clamp(16px, 3vw, 40px);
-    padding-top: 10px;
+    z-index: 1;
+    display: inline-flex;
+    gap: 4px;
+    margin-top: clamp(20px, 3vw, 32px);
+    padding: 4px;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-surface);
+    backdrop-filter: blur(10px);
 `;
 
 const Tab = styled.button<{ $active: boolean }>`
-    width: clamp(140px, 25vw, 365px);
-    font-size: clamp(22px, 3.2vw, 46px);
-    border: none;
-    border-radius: 60px;
-    background-color: var(--color-surface);
-    color: ${({ $active }) => ($active ? "var(--color-accent)" : currentWhite)};
-    cursor: pointer;
-    padding: 10px 20px;
-    transition: color 0.3s ease;
-    z-index: 20;
-
-    &:hover {
-        color: var(--color-accent);
-    }
-`;
-
-const ProjectsGrid = styled.div`
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
-    gap: clamp(16px, 2.5vw, 30px);
-    padding: clamp(8px, 2vw, 20px) 0;
     position: relative;
-    z-index: 20;
+    padding: 10px clamp(18px, 3vw, 32px);
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: ${({ $active }) => ($active ? "#0a0a0a" : currentWhite)};
+    font-size: clamp(16px, 1.4vw, 18px);
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.3s ease;
 `;
 
-const ProjectCard = styled.div`
-    background: var(--color-card);
-    border: 1px solid rgba(0, 255, 0, 0.1);
-    border-radius: 12px;
+// Gradient pill under the active tab; framer-motion slides it between tabs.
+const TabHighlight = styled(motion.span)`
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, ${green}, ${yellow});
+`;
+
+const TabLabel = styled.span`
+    position: relative;
+`;
+
+const ContentContainer = styled.div`
+    position: relative;
+    z-index: 1;
+    margin-top: clamp(24px, 4vw, 48px);
+`;
+
+const ProjectsList = styled.div`
+    display: flex;
+    flex-direction: column;
+    gap: clamp(20px, 3vw, 32px);
+`;
+
+// Preview on the left, text on the right; stacked on narrow screens.
+const ProjectCard = styled.article`
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 24px;
+    background: var(--color-surface);
+    backdrop-filter: blur(12px);
     transition:
         transform 0.3s ease,
         box-shadow 0.3s ease;
 
     &:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 10px 20px rgba(0, 255, 0, 0.1);
+        transform: translateY(-4px);
+        box-shadow: 0 20px 50px var(--color-card-shadow);
+    }
+
+    @media (max-width: 900px) {
+        grid-template-columns: minmax(0, 1fr);
     }
 `;
 
-const ProjectImage = styled.img`
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
+const PreviewLink = styled.a`
+    display: block;
+    overflow: hidden;
+
+    img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top left;
+        transition: transform 0.6s ease;
+    }
+
+    ${ProjectCard}:hover & img {
+        transform: scale(1.04);
+    }
 `;
 
 const ProjectContent = styled.div`
-    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: clamp(20px, 3vw, 40px);
 `;
 
-const ProjectTitle = styled.h3`
-    font-size: 22px;
-    margin-bottom: 10px;
-    color: var(--color-accent);
+const ProjectTitle = styled.h2`
+    margin: 0;
+    font-size: clamp(28px, 3vw, 40px);
+    background: linear-gradient(90deg, ${green}, ${yellow});
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+`;
+
+const ProjectTagline = styled.p`
+    margin: 0;
+    font-size: clamp(16px, 1.4vw, 19px);
+    font-weight: 600;
 `;
 
 const ProjectDescription = styled.p`
-    color: var(--color-text);
-    opacity: 0.8;
+    margin: 0;
     font-size: 16px;
-    line-height: 1.5;
-    margin-bottom: 15px;
+    line-height: 1.6;
+    opacity: 0.75;
 `;
 
-const TechStack = styled.div`
+const TechStack = styled.ul`
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 20px;
+    margin: 4px 0 8px;
+    padding: 0;
+    list-style: none;
 `;
 
-const TechTag = styled.span`
-    background: rgba(0, 255, 0, 0.1);
-    color: var(--color-accent);
-    padding: 5px 10px;
-    border-radius: 15px;
-    font-size: 14px;
+const TechTag = styled.li`
+    padding: 5px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    font-size: 13px;
 `;
 
 const ProjectLink = styled.a`
-    display: inline-block;
+    align-self: flex-start;
+    padding: 12px 22px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, ${green}, ${yellow});
     color: #0a0a0a;
-    background: #00ff00;
-    padding: 10px 20px;
-    border-radius: 6px;
+    font-weight: 700;
     text-decoration: none;
-    font-weight: bold;
-    transition: background 0.3s ease;
+    transition:
+        transform 0.2s ease,
+        filter 0.2s ease;
 
     &:hover {
-        background: #00cc00;
+        transform: translateY(-2px);
+        filter: brightness(1.05);
     }
 `;
 
-const SkillsGrid = styled.div`
-    position: relative;
-    z-index: 20;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(180px, 40vw), 1fr));
-    gap: clamp(12px, 2vw, 25px);
-    padding: clamp(8px, 2vw, 20px) 0;
-`;
-
-const SkillCard = styled.div`
-    background: var(--color-card);
-    border-radius: 12px;
-    padding: 25px 20px;
+const SkillGroups = styled.div`
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.3s ease;
-    border: 1px solid rgba(0, 255, 0, 0.1);
+    gap: clamp(24px, 3vw, 36px);
+`;
+
+const SkillSection = styled.section`
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+`;
+
+const GroupTitle = styled.h2`
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.6;
+`;
+
+const SkillsGrid = styled.div`
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(160px, 42vw), 1fr));
+    gap: clamp(10px, 1.5vw, 16px);
+`;
+
+// Glass tile; on hover the green-yellow edge lights up.
+const SkillCard = styled(motion.div)`
     position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    background: var(--color-surface);
+    backdrop-filter: blur(10px);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
 
     &::after {
         content: "";
         position: absolute;
-        top: -2px;
-        left: -2px;
-        right: -2px;
-        bottom: -2px;
-        border-radius: 14px;
-        border: 2px solid transparent;
-        background: linear-gradient(90deg, #ffeb3b, #4caf50) border-box;
+        inset: -1px;
+        border-radius: 16px;
+        padding: 1px;
+        background: linear-gradient(90deg, ${green}, ${yellow});
         -webkit-mask:
-            linear-gradient(#fff 0 0) padding-box,
-            linear-gradient(#fff 0 0);
-        mask:
-            linear-gradient(#fff 0 0) padding-box,
+            linear-gradient(#fff 0 0) content-box,
             linear-gradient(#fff 0 0);
         -webkit-mask-composite: xor;
         mask-composite: exclude;
         opacity: 0;
-        transition: opacity 0.3s ease;
+        transition: opacity 0.25s ease;
+        pointer-events: none;
     }
 
     &:hover {
-        transform: scale(1.05);
-        background: #222;
-        box-shadow: 0 0 20px rgba(0, 255, 0, 0.2);
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px var(--color-card-shadow);
 
         &::after {
             opacity: 1;
-            animation: moveLine 2s linear infinite;
-        }
-    }
-
-    @keyframes moveLine {
-        to {
-            filter: hue-rotate(360deg);
         }
     }
 `;
 
-const SkillIcon = styled.div`
-    width: 48px;
-    height: 48px;
-    margin-bottom: 10px;
+const SkillIconBox = styled.div`
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -372,27 +480,13 @@ const SkillIcon = styled.div`
     svg {
         width: 100%;
         height: 100%;
-        fill: currentColor;
     }
 `;
 
-const SkillName = styled.div`
-    font-size: 18px;
-    font-weight: bold;
-    color: var(--color-accent);
-    margin-bottom: 5px;
-    text-align: center;
-`;
-
-const SkillCategory = styled.div`
-    font-size: 12px;
-    color: #888;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-top: 5px;
-    padding: 4px 8px;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 20px;
+const SkillName = styled.span`
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.2;
 `;
 
 export default ProjectPage;
