@@ -18,6 +18,8 @@ interface ButtonProps {
 }
 interface LinkButtonProps {
     children: React.ReactNode;
+    /** What the icon button does, for screen readers (it has no visible text). */
+    label: string;
     onClick?: () => void;
     type?: "button";
     disabled?: boolean;
@@ -144,6 +146,7 @@ export const NextPageButton: React.FC<ButtonProps> = ({
 
 export const LinkButton: React.FC<LinkButtonProps> = ({
     children,
+    label,
     onClick,
     type = "button",
     disabled = false
@@ -156,6 +159,8 @@ export const LinkButton: React.FC<LinkButtonProps> = ({
                 onClick={onClick}
                 disabled={disabled}
                 $isLink={true}
+                aria-label={label}
+                title={label}
             >
                 <InnerGlow $isLink={true} />
                 {children}

@@ -48,7 +48,7 @@ const HomePage: React.FC = () => (
 
         <Footer>
             {LINKS.map(({ label, icon: Icon, href }) => (
-                <LinkButton key={label} onClick={() => window.open(href, "_blank")}>
+                <LinkButton key={label} label={label} onClick={() => window.open(href, "_blank")}>
                     <Icon aria-label={label} />
                 </LinkButton>
             ))}

@@ -19,14 +19,17 @@ const WelcomePage: React.FC = () => {
 
     const links = [
         {
+            label: "GitHub",
             icon: <GitHubSVG />,
             href: "https://github.com/xdt-git"
         },
         {
+            label: "Обо мне",
             icon: <UserSVG />,
             onClick: () => router.push("/home") // НАВИГАЦИЯ НА /home
         },
         {
+            label: "Проекты",
             icon: <CodeSVG />,
             onClick: () => router.push("/projects") // НАВИГАЦИЯ НА /projects
         }
@@ -49,6 +52,7 @@ const WelcomePage: React.FC = () => {
                     {links.map((link, idx) => (
                         <motion.div key={idx} variants={fadedLink}>
                             <LinkButton
+                                label={link.label}
                                 onClick={
                                     link.onClick ||
                                     (() => window.open(link.href, "_blank"))

@@ -177,7 +177,7 @@ const CardHeader = styled.div`
     justify-content: start;
     gap: 15px;
 `;
-const CardName = styled.h3`
+const CardName = styled.h2`
     font-size: clamp(22px, 2vw, 32px);
     line-height: 1.2;
     letter-spacing: 1px;

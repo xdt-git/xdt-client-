@@ -25,7 +25,7 @@ export const FitBox: React.FC<FitBoxProps> = ({
     children
 }) => {
     const outer = useRef<HTMLDivElement>(null);
-    const [scale, setScale] = useState(1);
+    const [scale, setScale] = useState(0);
 
     useEffect(() => {
         const element = outer.current;
@@ -39,8 +39,16 @@ export const FitBox: React.FC<FitBoxProps> = ({
 
     return (
         <Outer ref={outer} className={className} style={{ maxWidth: width * maxScale }}>
-            <Sizer style={{ height: height * scale }}>
-                <Inner style={{ width, height, transform: `scale(${scale})` }}>
+            <Sizer style={{ aspectRatio: `${width} / ${height}` }}>
+                {/* Hidden until measured, so the first paint never shows the unscaled content. */}
+                <Inner
+                    style={{
+                        width,
+                        height,
+                        transform: `scale(${scale})`,
+                        visibility: scale ? "visible" : "hidden"
+                    }}
+                >
                     {children}
                 </Inner>
             </Sizer>
