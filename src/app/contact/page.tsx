@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { Title } from "src/shareds/Ui-Kit/title";
 import styled from "styled-components";
-import { currentWhite, white } from "src/shareds/Const/colors";
+import { currentWhite, green, white, yellow } from "src/shareds/Const/colors";
 import { BackgroundLines } from "src/shareds/Ui-Kit/background-lines";
 import TgQr from "src/shareds/SVG/QR-code/tg";
 
@@ -83,12 +83,13 @@ const ProjectPage: React.FC = () => {
             <BackgroundLines variant='projects' />
             <ContentContainer>
                 <TitleWrapper>
-                    <Title text='Contact' />
+                    <Title text='Contact' isGradient />
+                    <Lead>Пишите в Telegram или заглядывайте на GitHub. QR-коды — чтобы открыть с телефона.</Lead>
                 </TitleWrapper>
 
                 <CardContainer>
                     {cardData.map(card => (
-                        <Card key={card.id} href={card.link} target='_blank'>
+                        <Card key={card.id} href={card.link} target='_blank' rel='noopener noreferrer'>
                             <CardHeader>
                                 <IconWrapper>
                                     <card.icon />
@@ -99,6 +100,7 @@ const ProjectPage: React.FC = () => {
                             <QRWrapper>
                                 <card.Qr />
                             </QRWrapper>
+                            <CardAction>Открыть →</CardAction>
                         </Card>
                     ))}
                 </CardContainer>
@@ -124,101 +126,152 @@ const ContentContainer = styled.div`
     width: 100%;
     max-width: 1500px;
     min-height: 100vh;
-    padding: 0 clamp(16px, 6vw, 120px) 40px;
+    padding: 0 clamp(16px, 6vw, 120px) 60px;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
 `;
 
-const TitleWrapper = styled.div`
+const TitleWrapper = styled.header`
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
     width: 100%;
-    margin-bottom: 30px;
+    margin-bottom: clamp(20px, 3vw, 36px);
+`;
+
+const Lead = styled.p`
+    margin: 0;
+    max-width: 640px;
+    font-size: clamp(16px, 1.5vw, 20px);
+    line-height: 1.5;
+    opacity: 0.75;
 `;
 
 const CardContainer = styled.div`
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
-    gap: clamp(16px, 2.5vw, 30px);
-    margin-top: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+    gap: clamp(14px, 2vw, 24px);
 `;
 
+// Glass card like the skills tiles: the accent edge lights up on hover.
 const Card = styled.a`
-    color: ${currentWhite};
-    width: 100%;
-    max-width: 340px;
-    justify-self: center;
-    background: var(--color-surface);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-
-    border-radius: 20px;
-    padding: 25px;
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 20px;
+    gap: 18px;
+    padding: 22px;
+    border: 1px solid var(--color-border);
+    border-radius: 24px;
+    background: var(--color-surface);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: ${currentWhite};
     text-decoration: none;
-    transition: all 0.3s ease;
     box-sizing: border-box;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        padding: 1px;
+        border-radius: 24px;
+        background: linear-gradient(135deg, ${green}, ${yellow});
+        -webkit-mask:
+            linear-gradient(#fff 0 0) content-box,
+            linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+    }
 
     &:hover {
-        transform: translateY(-5px);
-        border-color: var(--color-accent);
-        box-shadow: 0 8px 32px var(--color-card-shadow);
+        transform: translateY(-4px);
+        box-shadow: 0 18px 40px var(--color-card-shadow);
+
+        &::after {
+            opacity: 1;
+        }
     }
 `;
+
 const CardHeader = styled.div`
     display: flex;
     width: 100%;
     align-items: center;
-    justify-content: start;
-    gap: 15px;
-`;
-const CardName = styled.h2`
-    font-size: clamp(22px, 2vw, 32px);
-    line-height: 1.2;
-    letter-spacing: 1px;
-    font-weight: bold;
-    color: ${white};
-    margin: 0;
+    gap: 14px;
 `;
 
+const CardName = styled.h2`
+    margin: 0;
+    font-size: clamp(20px, 1.6vw, 24px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: ${white};
+`;
+
+// The network icon sits on a small accent gradient badge.
 const IconWrapper = styled.div`
-    width: 52px;
-    height: 52px;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
     display: flex;
     align-items: center;
     justify-content: center;
+    border-radius: 14px;
+    background: linear-gradient(135deg, ${green}, ${yellow});
+    color: var(--color-on-accent);
+    transition: transform 0.3s ease;
 
     svg {
-        width: 100%;
-        height: 100%;
-        transition: all 0.3s ease;
+        width: 60%;
+        height: 60%;
     }
 
-    ${Card}:hover & svg {
-        transform: scale(1.1);
-        filter: drop-shadow(0 0 8px var(--color-card-shadow));
+    ${Card}:hover & {
+        transform: rotate(-6deg) scale(1.06);
     }
 `;
 
+// QR on its own light tile, so it scans well in both themes.
 const QRWrapper = styled.div`
-    width: min(220px, 100%);
+    width: min(200px, 100%);
     aspect-ratio: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    padding: 12px;
+    border-radius: 18px;
+    background: var(--color-qr-tile);
+    box-sizing: border-box;
 
     img {
+        display: block;
         width: 100%;
         height: 100%;
-        transition: all 0.3s ease;
+        filter: var(--qr-filter);
+        transition: transform 0.3s ease;
     }
 
-    ${Card}:hover img {
-        filter: drop-shadow(0 0 8px var(--color-card-shadow));
+    ${Card}:hover & img {
+        transform: scale(1.03);
+    }
+`;
+
+const CardAction = styled.span`
+    align-self: flex-start;
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+
+    ${Card}:hover & {
+        opacity: 1;
     }
 `;
 
