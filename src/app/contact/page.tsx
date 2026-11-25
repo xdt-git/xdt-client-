@@ -212,13 +212,13 @@ const QRWrapper = styled.div`
     align-items: center;
     justify-content: center;
 
-    svg {
+    img {
         width: 100%;
         height: 100%;
         transition: all 0.3s ease;
     }
 
-    ${Card}:hover svg {
+    ${Card}:hover img {
         filter: drop-shadow(0 0 8px rgba(0, 255, 0, 0.5));
     }
 `;
