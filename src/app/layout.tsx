@@ -5,6 +5,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "src/widgets/global/header";
 import ThemeToggle, { THEME_INIT_SCRIPT } from "src/shareds/Ui-Kit/theme-toggle";
+import StyledComponentsRegistry from "src/shareds/lib/styled-components-registry";
 
 const geistSans = Geist({
     variable: "--font-geist-sans",
@@ -23,7 +24,7 @@ export default function RootLayout({
 }>) {
     const pathname = usePathname();
 
-    const isWelcomePage = pathname === "/welcome";
+    const isWelcomePage = pathname.replace(/\/$/, "") === "/welcome";
 
     return (
         <html lang='ru' suppressHydrationWarning>
@@ -38,9 +39,11 @@ export default function RootLayout({
             <body
                 className={`${geistSans.variable} ${geistMono.variable} antialiased`}
             >
-                {!isWelcomePage && <Header />}
-                {children}
-                <ThemeToggle />
+                <StyledComponentsRegistry>
+                    {!isWelcomePage && <Header />}
+                    {children}
+                    <ThemeToggle />
+                </StyledComponentsRegistry>
             </body>
         </html>
     );
