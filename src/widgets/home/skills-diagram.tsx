@@ -50,7 +50,7 @@ export const SkillsDiagram: React.FC<{ className?: string }> = ({ className }) =
                         <path
                             d='M 1 1 L 6 6 L 1 11'
                             fill='none'
-                            stroke={white}
+                            stroke='currentColor'
                             strokeWidth='2.4'
                             strokeLinecap='round'
                             strokeLinejoin='round'
@@ -62,7 +62,7 @@ export const SkillsDiagram: React.FC<{ className?: string }> = ({ className }) =
                         key={d}
                         d={d}
                         fill='none'
-                        stroke={white}
+                        stroke='currentColor'
                         strokeWidth='3'
                         strokeLinecap='round'
                         markerEnd={`url(#${markerId})`}
@@ -80,6 +80,7 @@ export const SkillsDiagram: React.FC<{ className?: string }> = ({ className }) =
 
 const Arrows = styled.svg`
     position: absolute;
+    color: ${white};
     inset: 0;
     overflow: visible;
 `;

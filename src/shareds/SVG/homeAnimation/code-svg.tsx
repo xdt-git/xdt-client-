@@ -17,7 +17,7 @@ const CodeSvg = (props: React.SVGProps<SVGSVGElement>) => (
             rx={12.5}
             fill='url(#pattern0_47_43)'
             fillOpacity={0.9}
-            stroke='white'
+            stroke='currentColor'
             strokeWidth={3}
         />
         <defs>

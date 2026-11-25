@@ -17,10 +17,35 @@
     }
 }
 
+/* Theme colors (data-theme on <html>, set by the theme toggle). */
+:root,
+:root[data-theme="dark"] {
+    --color-bg: #0a0a0a;
+    --color-text: rgba(253, 253, 253, 1);
+    --color-surface: rgba(255, 255, 255, 0.2);
+    --color-card: #1a1a1a;
+    --color-border: rgba(255, 255, 255, 0.15);
+    --color-accent: #00ff00;
+    color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+    --color-bg: #f3f5ee;
+    --color-text: rgba(24, 26, 22, 1);
+    --color-surface: rgba(18, 18, 23, 0.08);
+    --color-card: #ffffff;
+    --color-border: rgba(18, 18, 23, 0.15);
+    /* Darker green: #00ff00 is unreadable on a light background. */
+    --color-accent: #1f9d16;
+    color-scheme: light;
+}
+
 body {
-    /* The site is dark by design, whatever the system theme. */
-    background: #0a0a0a;
-    color: var(--foreground);
+    background: var(--color-bg);
+    color: var(--color-text);
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
     font-family: Arial, Helvetica, sans-serif;
     margin: 0;
 }

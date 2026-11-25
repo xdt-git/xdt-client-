@@ -20,7 +20,7 @@ const WelcomePage: React.FC = () => {
     const links = [
         {
             icon: <GitHubSVG />,
-            href: "https://github.com" // Внешняя ссылка - оставляем как есть
+            href: "https://github.com/xdt-git"
         },
         {
             icon: <UserSVG />,

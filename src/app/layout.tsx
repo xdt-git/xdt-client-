@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "src/widgets/global/header";
+import ThemeToggle, { THEME_INIT_SCRIPT } from "src/shareds/Ui-Kit/theme-toggle";
 
 const geistSans = Geist({
     variable: "--font-geist-sans",
@@ -25,12 +26,21 @@ export default function RootLayout({
     const isWelcomePage = pathname === "/welcome";
 
     return (
-        <html lang='en'>
+        <html lang='ru' suppressHydrationWarning>
+            <head>
+                <title>dabeiteec — Frontend developer</title>
+                <meta
+                    name='description'
+                    content='Портфолио frontend-разработчика: интерфейсы на React и Next.js, проекты и контакты.'
+                />
+                <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+            </head>
             <body
                 className={`${geistSans.variable} ${geistMono.variable} antialiased`}
             >
                 {!isWelcomePage && <Header />}
                 {children}
+                <ThemeToggle />
             </body>
         </html>
     );

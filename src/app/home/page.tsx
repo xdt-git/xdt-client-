@@ -13,7 +13,7 @@ import RightAnimation from "src/widgets/home/animation";
 import { SkillsDiagram } from "src/widgets/home/skills-diagram";
 
 const LINKS = [
-    { label: "GitHub", icon: GitHubSVG, href: "https://github.com/dabeiteec" },
+    { label: "GitHub", icon: GitHubSVG, href: "https://github.com/xdt-git" },
     { label: "LinkedIn", icon: LinkedIn, href: "https://example.com/user" },
     { label: "Telegram", icon: Telegram, href: "https://t.me/xdt_programming" }
 ];

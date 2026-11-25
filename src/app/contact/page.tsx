@@ -112,7 +112,7 @@ const PageContainer = styled.div`
     position: relative;
     min-height: 100vh;
     padding: clamp(16px, 3vw, 40px) 0 0;
-    background: #0a0a0a;
+    background: var(--color-bg);
     color: ${currentWhite};
     overflow-x: hidden;
 `;
@@ -149,7 +149,7 @@ const Card = styled.a`
     width: 100%;
     max-width: 340px;
     justify-self: center;
-    background: rgba(255, 255, 255, 0.2);
+    background: var(--color-surface);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
 

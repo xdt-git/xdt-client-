@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { Title } from "src/shareds/Ui-Kit/title";
 import styled from "styled-components";
 import { currentWhite } from "src/shareds/Const/colors";
 import { BackgroundLines } from "src/shareds/Ui-Kit/background-lines";
@@ -28,6 +27,17 @@ import ViteIcon from "src/shareds/SVG/skills/vite-icon";
 import WebpackIcon from "src/shareds/SVG/skills/webpack-icon";
 
 const tabs = ["project", "skills"];
+
+const projects = [
+    {
+        id: 1,
+        title: "NightReel",
+        description:
+            "Трекер фильмов, сериалов, аниме и дорам: библиотека со статусами и оценками, каталог из TMDB с рейтингами IMDb и Шикимори, лента друзей, лайки, комментарии и уведомления.",
+        stack: ["React", "TypeScript", "TanStack Query", "Node.js", "Express", "PostgreSQL", "Docker"],
+        link: "https://nightreel.app"
+    }
+];
 
 const mockSkills = [
     // Базовые технологии
@@ -87,9 +97,28 @@ const ProjectPage: React.FC = () => {
             {/* Контент в зависимости от активного таба */}
             <ContentContainer>
                 {activeTab === "projects" ? (
-                    <Reversion>
-                        <Title text='The page is under revision.' isGradient />
-                    </Reversion>
+                    <ProjectsGrid>
+                        {projects.map(project => (
+                            <ProjectCard key={project.id}>
+                                <ProjectContent>
+                                    <ProjectTitle>{project.title}</ProjectTitle>
+                                    <ProjectDescription>{project.description}</ProjectDescription>
+                                    <TechStack>
+                                        {project.stack.map(tech => (
+                                            <TechTag key={tech}>{tech}</TechTag>
+                                        ))}
+                                    </TechStack>
+                                    <ProjectLink
+                                        href={project.link}
+                                        target='_blank'
+                                        rel='noopener noreferrer'
+                                    >
+                                        Открыть сайт
+                                    </ProjectLink>
+                                </ProjectContent>
+                            </ProjectCard>
+                        ))}
+                    </ProjectsGrid>
                 ) : (
                     <SkillsGrid>
                         {mockSkills.map(skill => (
@@ -153,18 +182,9 @@ const PageContainer = styled.div`
     min-height: 100vh;
     padding: clamp(16px, 3vw, 40px) clamp(16px, 3vw, 40px) 0;
     box-sizing: border-box;
-    background: #0a0a0a;
+    background: var(--color-bg);
     color: ${currentWhite};
     overflow-x: hidden;
-`;
-
-const Reversion = styled.div`
-    width: 100%;
-    min-height: 50vh;
-    text-align: center;
-    display: flex;
-    align-items: center;
-    justify-content: center;
 `;
 
 const ContentContainer = styled.div`
@@ -190,28 +210,30 @@ const Tab = styled.button<{ $active: boolean }>`
     font-size: clamp(22px, 3.2vw, 46px);
     border: none;
     border-radius: 60px;
-    background-color: rgba(255, 255, 255, 0.2);
-    color: ${({ $active }) => ($active ? "#00ff00" : currentWhite)};
+    background-color: var(--color-surface);
+    color: ${({ $active }) => ($active ? "var(--color-accent)" : currentWhite)};
     cursor: pointer;
     padding: 10px 20px;
     transition: color 0.3s ease;
     z-index: 20;
 
     &:hover {
-        color: #00ff00;
+        color: var(--color-accent);
     }
 `;
 
 const ProjectsGrid = styled.div`
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 30px;
+    grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+    gap: clamp(16px, 2.5vw, 30px);
+    padding: clamp(8px, 2vw, 20px) 0;
     position: relative;
     z-index: 20;
 `;
 
 const ProjectCard = styled.div`
-    background: #1a1a1a;
+    background: var(--color-card);
+    border: 1px solid rgba(0, 255, 0, 0.1);
     border-radius: 12px;
     overflow: hidden;
     transition:
@@ -237,11 +259,12 @@ const ProjectContent = styled.div`
 const ProjectTitle = styled.h3`
     font-size: 22px;
     margin-bottom: 10px;
-    color: #00ff00;
+    color: var(--color-accent);
 `;
 
 const ProjectDescription = styled.p`
-    color: #ccc;
+    color: var(--color-text);
+    opacity: 0.8;
     font-size: 16px;
     line-height: 1.5;
     margin-bottom: 15px;
@@ -256,7 +279,7 @@ const TechStack = styled.div`
 
 const TechTag = styled.span`
     background: rgba(0, 255, 0, 0.1);
-    color: #00ff00;
+    color: var(--color-accent);
     padding: 5px 10px;
     border-radius: 15px;
     font-size: 14px;
@@ -264,7 +287,7 @@ const TechTag = styled.span`
 
 const ProjectLink = styled.a`
     display: inline-block;
-    color: ${currentWhite};
+    color: #0a0a0a;
     background: #00ff00;
     padding: 10px 20px;
     border-radius: 6px;
@@ -287,7 +310,7 @@ const SkillsGrid = styled.div`
 `;
 
 const SkillCard = styled.div`
-    background: #1a1a1a;
+    background: var(--color-card);
     border-radius: 12px;
     padding: 25px 20px;
     display: flex;
@@ -356,7 +379,7 @@ const SkillIcon = styled.div`
 const SkillName = styled.div`
     font-size: 18px;
     font-weight: bold;
-    color: #00ff00;
+    color: var(--color-accent);
     margin-bottom: 5px;
     text-align: center;
 `;

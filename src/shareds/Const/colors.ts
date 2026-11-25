@@ -1,6 +1,7 @@
 export const black: string = "rgba(18, 18, 23, 1)";
-export const white: string = "rgba(253, 253, 253, 1)";
-export const currentWhite: string = "rgba(253, 253, 253, 1)";
+/** Main text and line color; follows the theme (see globals.css). */
+export const white: string = "var(--color-text)";
+export const currentWhite: string = "var(--color-text)";
 
 export const yellow: string = "rgba(229, 234, 72, 1)";
 export const yellowGradient: string = "rgba(229, 234, 72, 0.25)";
