@@ -17,6 +17,8 @@ import Telegram from "src/shareds/SVG/global/telegram";
 import GitHubSVG from "src/shareds/SVG/global/github";
 import LinkedIn from "src/shareds/SVG/global/linked-in";
 import SteamSvg from "src/shareds/SVG/global/steam";
+import InstagramSvg from "src/shareds/SVG/global/instagram";
+import InstagramQr from "src/shareds/SVG/QR-code/instagram";
 
 const ProjectPage: React.FC = () => {
     const cardData = [
@@ -71,10 +73,10 @@ const ProjectPage: React.FC = () => {
         },
         {
             id: 8,
-            name: "Instagramm",
-            icon: SteamSvg,
-            link: "https://github.com",
-            Qr: TgChannelQR
+            name: "Instagram",
+            icon: InstagramSvg,
+            link: "https://www.instagram.com/about_tsx",
+            Qr: InstagramQr
         }
     ];
 
