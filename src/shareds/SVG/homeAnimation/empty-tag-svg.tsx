@@ -1,5 +1,5 @@
 import * as React from "react";
-const EmptyTagSvg = (props: any) => (
+const EmptyTagSvg = (props: React.SVGProps<SVGSVGElement>) => (
     <svg
         width={84}
         height={75}

@@ -1,6 +1,6 @@
 import * as React from "react";
 
-const FigmaIcon = (props: any) => (
+const FigmaIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <svg
         width='800px'
         height='800px'

@@ -1,5 +1,5 @@
 import * as React from "react";
-const DiscordSvg = (props: any) => (
+const DiscordSvg = (props: React.SVGProps<SVGSVGElement>) => (
     <svg
         width='800px'
         height='800px'

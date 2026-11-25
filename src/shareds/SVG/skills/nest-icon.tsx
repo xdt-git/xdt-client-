@@ -1,6 +1,6 @@
 import * as React from "react";
 
-const NestIcon = (props: any) => {
+const NestIcon = (props: React.SVGProps<SVGSVGElement>) => {
     // Создаем уникальный ID для этого экземпляра
     const gradientId = `nest-gradient-${Math.random().toString(36).substr(2, 9)}`;
 

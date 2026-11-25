@@ -1,5 +1,5 @@
 import * as React from "react";
-const PhoneSvg = (props: any) => (
+const PhoneSvg = (props: React.SVGProps<SVGSVGElement>) => (
     <svg
         width={166}
         height={166}

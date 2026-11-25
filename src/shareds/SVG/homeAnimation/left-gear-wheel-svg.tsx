@@ -1,5 +1,5 @@
 import * as React from "react";
-const LeftGearWheelSvg = (props: any) => (
+const LeftGearWheelSvg = (props: React.SVGProps<SVGSVGElement>) => (
     <svg
         width={127}
         height={127}

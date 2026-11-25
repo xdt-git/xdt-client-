@@ -67,7 +67,9 @@ const Header: React.FC = () => {
 // Стили остаются без изменений
 const StyledHeader = styled.header`
     width: 100%;
-    padding-top: 20px;
+    z-index: 5;
+    padding: 20px clamp(16px, 4vw, 70px) 0;
+    box-sizing: border-box;
     display: flex;
     flex-direction: row;
     justify-content: flex-end;
@@ -76,7 +78,7 @@ const StyledHeader = styled.header`
 
 const LineContainer = styled.div`
     display: flex;
-    gap: 5vw;
+    gap: clamp(20px, 6vw, 120px);
     position: relative;
 `;
 
@@ -88,14 +90,13 @@ const StyledNav = styled.nav<{
     background-color: transparent;
     color: ${({ $isActive }) => ($isActive ? green : white)};
     cursor: pointer;
-    font-size: 20px;
+    font-size: clamp(16px, 1.4vw, 20px);
     padding: 10px 0;
     transition: color 0.3s ease;
     position: relative;
     z-index: 2;
     flex: 1;
     text-align: center;
-    margin-right: 70px;
     &:hover {
         color: ${white};
     }

@@ -1,6 +1,6 @@
 import * as React from "react";
 
-const SteamSvg = (props: any) => (
+const SteamSvg = (props: React.SVGProps<SVGSVGElement>) => (
     <svg
         fill='#ffffff'
         width='800px'

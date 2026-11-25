@@ -6,45 +6,37 @@ import { motion, easeOut } from "framer-motion";
 import { NextPageButton, LinkButton } from "src/shareds/Ui-Kit/buttons";
 import CodeSVG from "src/shareds/SVG/global/code";
 import { Title } from "src/shareds/Ui-Kit/title";
-import UpperLine from "src/shareds/SVG/backgroundLines/welcome/welcome-upper-line";
-import LowerLine from "src/shareds/SVG/backgroundLines/welcome/welcome-lower-line";
+import { BackgroundLines } from "src/shareds/Ui-Kit/background-lines";
 import UserSVG from "src/shareds/SVG/user";
 import GitHubSVG from "src/shareds/SVG/global/github";
-import useScreenParams from "src/shareds/hooks/useScreenParams";
-import { useRouter } from "next/navigation"; // ДОБАВЬТЕ ЭТОТ ИМПОРТ!
+import { useRouter } from "next/navigation";
 
 const WelcomePage: React.FC = () => {
-    const router = useRouter(); // ДОБАВЬТЕ ЭТОТ ХУК
+    const router = useRouter();
 
     const title = ["Welcome", "to", "my"];
     const gradientTitle = ["Portfolio", "Website"];
 
     const links = [
         {
-            icon: <GitHubSVG width={75} height={75} />,
+            icon: <GitHubSVG />,
             href: "https://github.com" // Внешняя ссылка - оставляем как есть
         },
         {
-            icon: <UserSVG width={75} height={75} />,
+            icon: <UserSVG />,
             onClick: () => router.push("/home") // НАВИГАЦИЯ НА /home
         },
         {
-            icon: <CodeSVG width={75} height={75} />,
+            icon: <CodeSVG />,
             onClick: () => router.push("/projects") // НАВИГАЦИЯ НА /projects
         }
     ];
 
-    const { screenWidth, screenHeight } = useScreenParams();
-
-    const handleButtonClick = () => {
-        router.push("/home"); // НАВИГАЦИЯ НА /home при клике на кнопку
-    };
-
-    console.log("Is it PARAMS", screenWidth, screenHeight);
+    const handleButtonClick = () => router.push("/home");
 
     return (
         <MainContainer>
-            <StyledUpperLine />
+            <BackgroundLines variant='welcome' />
 
             <MainContent
                 as={motion.div}
@@ -92,13 +84,12 @@ const WelcomePage: React.FC = () => {
                 {/* === 4. Кнопка (появляется последней, как есть) === */}
                 <motion.div variants={fadeInButton}>
                     <NextPageButton
-                        label='dabeiteec.com'
-                        onClick={handleButtonClick} // ДОБАВЬТЕ ОБРАБОТЧИК
+                        label='dabeiteec.app'
+                        onClick={handleButtonClick}
                     />
                 </motion.div>
             </MainContent>
 
-            <StyledLowerLine />
         </MainContainer>
     );
 };
@@ -184,45 +175,22 @@ const MainContainer = styled.main`
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 24px 16px;
+    box-sizing: border-box;
     position: relative;
     overflow: hidden;
 `;
 
 const MainContent = styled.div`
-    margin-top: 250px;
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-
-    /* --- Адаптив для ноутбуков 1366x780 --- */
-    @media screen and (max-width: 1366px) and (max-height: 780px) {
-        margin-top: 130px;
-        scale: 0.9;
-    }
-
-    @media screen and (max-width: 1280px) {
-        margin-top: 150px;
-        scale: 0.85;
-    }
-`;
-
-const StyledUpperLine = styled(UpperLine)`
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%) scaleX(1.15);
-    transform-origin: center;
-    width: 120vw;
-    height: auto;
-`;
-
-const StyledLowerLine = styled(LowerLine)`
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
+    text-align: center;
 `;
 
 const StyledTitle = styled(Title)`
@@ -234,33 +202,22 @@ const TextContainer = styled.div`
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-bottom: 50px;
-
-    @media screen and (max-width: 1366px) and (max-height: 780px) {
-        margin-bottom: 30px;
-    }
+    margin-bottom: clamp(24px, 5vh, 50px);
 `;
 
 const LinksRow = styled.div`
     display: flex;
-    gap: 40px;
-    margin-bottom: 30px;
-
-    @media screen and (max-width: 1366px) {
-        gap: 25px;
-        margin-bottom: 20px;
-    }
+    gap: clamp(16px, 3vw, 40px);
+    margin-bottom: clamp(16px, 3vh, 30px);
 `;
 
+// Words wrap onto the next line on narrow screens.
 const TitleRow = styled.div`
     display: flex;
-    gap: 10px;
-    margin-bottom: 20px;
-
-    @media screen and (max-width: 1366px) {
-        gap: 8px;
-        margin-bottom: 15px;
-    }
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 clamp(8px, 1.5vw, 20px);
+    margin-bottom: clamp(8px, 1.5vh, 20px);
 `;
 
 export default WelcomePage;

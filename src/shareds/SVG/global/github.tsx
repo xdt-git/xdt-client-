@@ -1,6 +1,6 @@
 import * as React from "react";
 
-const GitHubSVG = (props: any) => (
+const GitHubSVG = (props: React.SVGProps<SVGSVGElement>) => (
     <svg
         width={75}
         height={75}

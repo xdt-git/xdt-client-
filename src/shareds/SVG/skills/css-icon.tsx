@@ -1,6 +1,6 @@
 import * as React from "react";
 
-const CssIcon = (props: any) => (
+const CssIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <svg
         height='800px'
         width='800px'

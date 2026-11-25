@@ -1,6 +1,6 @@
 import * as React from "react";
 
-const HtmlIcon = (props: any) => (
+const HtmlIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <svg
         width='800px'
         height='800px'

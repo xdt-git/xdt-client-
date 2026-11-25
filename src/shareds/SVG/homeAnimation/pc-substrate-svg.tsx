@@ -1,6 +1,6 @@
 import * as React from "react";
 
-const PcSubstarateSvg = (props: any) => (
+const PcSubstarateSvg = (props: React.SVGProps<SVGSVGElement>) => (
     <svg
         width={421}
         height={54}

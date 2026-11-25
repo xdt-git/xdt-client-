@@ -1,5 +1,5 @@
 import * as React from "react";
-const ReactNativeIcon = (props: any) => (
+const ReactNativeIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <svg
         width={1023}
         height={926}

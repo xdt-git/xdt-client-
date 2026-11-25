@@ -1,5 +1,5 @@
 import * as React from "react";
-const LowerArrowSvg = (props: any) => (
+const LowerArrowSvg = (props: React.SVGProps<SVGSVGElement>) => (
     <svg
         width={36}
         height={60}

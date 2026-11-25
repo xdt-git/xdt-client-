@@ -1,6 +1,6 @@
 import * as React from "react";
 
-const Telegram = (props: any) => (
+const Telegram = (props: React.SVGProps<SVGSVGElement>) => (
     <svg
         width={70}
         height={64}

@@ -1,6 +1,6 @@
 import * as React from "react";
 
-const BootstrapIcon = (props: any) => (
+const BootstrapIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <svg
         width='800px'
         height='800px'

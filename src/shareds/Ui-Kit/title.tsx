@@ -14,7 +14,8 @@ export const Title: React.FC<TitleProps> = ({ text, isGradient }) => {
 
 const CustomTitle = styled.h1<{ $isGradient?: boolean }>`
     margin: 0;
-    font-size: 96px;
+    font-size: clamp(40px, 6.5vw, 96px);
+    line-height: 1.1;
     font-weight: 700;
     color: ${({ $isGradient }) => ($isGradient ? `transparent` : `${white}`)};
 

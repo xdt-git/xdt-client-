@@ -1,5 +1,5 @@
 import * as React from "react";
-const Steam2Qr = (props: any) => (
+const Steam2Qr = (props: React.SVGProps<SVGSVGElement>) => (
     <svg
         xmlns='http://www.w3.org/2000/svg'
         xmlnsXlink='http://www.w3.org/1999/xlink'

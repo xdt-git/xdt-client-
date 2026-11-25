@@ -4,9 +4,7 @@ import React, { useState } from "react";
 import { Title } from "src/shareds/Ui-Kit/title";
 import styled from "styled-components";
 import { currentWhite, white } from "src/shareds/Const/colors";
-import ProjectUpperLine from "src/shareds/SVG/backgroundLines/project/project-upper-line";
-import ProjectMiddleLine from "src/shareds/SVG/backgroundLines/project/project-middle-line";
-import ProjectLowerLine from "src/shareds/SVG/backgroundLines/project/project-lower-line";
+import { BackgroundLines } from "src/shareds/Ui-Kit/background-lines";
 import TgQr from "src/shareds/SVG/QR-code/tg";
 
 import GitHubQr from "src/shareds/SVG/QR-code/github";
@@ -82,21 +80,7 @@ const ProjectPage: React.FC = () => {
 
     return (
         <PageContainer>
-            {/* Фоновые линии */}
-            <BackgroundLines>
-                <UpperLineContainer>
-                    <ProjectUpperLine />
-                </UpperLineContainer>
-
-                <MiddleLineContainer>
-                    <ProjectMiddleLine />
-                </MiddleLineContainer>
-
-                <LowerLineContainer>
-                    <ProjectLowerLine />
-                </LowerLineContainer>
-            </BackgroundLines>
-            {/* Фоновые линии */}
+            <BackgroundLines variant='projects' />
             <ContentContainer>
                 <TitleWrapper>
                     <Title text='Contact' />
@@ -127,59 +111,21 @@ const ProjectPage: React.FC = () => {
 const PageContainer = styled.div`
     position: relative;
     min-height: 100vh;
-    padding: 40px 40px 0px 40px;
+    padding: clamp(16px, 3vw, 40px) 0 0;
     background: #0a0a0a;
     color: ${currentWhite};
     overflow-x: hidden;
 `;
 
-const BackgroundLines = styled.div`
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: 10;
-    pointer-events: none;
-`;
-
-const UpperLineContainer = styled.div`
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: auto;
-    z-index: -1;
-    pointer-events: none;
-`;
-
-// Средняя линия - по центру экрана, диагональ
-const MiddleLineContainer = styled.div`
-    position: fixed;
-    bottom: -5px;
-    right: 0;
-    width: auto;
-    z-index: -1;
-    pointer-events: none;
-`;
-
-const LowerLineContainer = styled.div`
-    position: fixed;
-    bottom: -5px;
-    right: 0;
-    width: auto;
-    z-index: -1;
-    pointer-events: none;
-`;
-
 const ContentContainer = styled.div`
     position: relative;
     z-index: 20;
-    margin-top: 50px;
+    margin: clamp(24px, 4vw, 50px) auto 0;
     width: 100%;
     max-width: 1500px;
     min-height: 100vh;
-    margin-left: 10vw;
-    margin-right: 10vw;
+    padding: 0 clamp(16px, 6vw, 120px) 40px;
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -192,22 +138,17 @@ const TitleWrapper = styled.div`
 
 const CardContainer = styled.div`
     width: 100%;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+    gap: clamp(16px, 2.5vw, 30px);
     margin-top: 20px;
-
-    /* Убираем padding и добавляем автоматические отступы */
-    & > * {
-        flex: 0 0 auto;
-    }
 `;
 
 const Card = styled.a`
     color: ${currentWhite};
-    width: 300px;
-    height: 350px;
+    width: 100%;
+    max-width: 340px;
+    justify-self: center;
     background: rgba(255, 255, 255, 0.2);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
@@ -237,8 +178,8 @@ const CardHeader = styled.div`
     gap: 15px;
 `;
 const CardName = styled.h3`
-    font-size: 32px;
-    line-height: 21px;
+    font-size: clamp(22px, 2vw, 32px);
+    line-height: 1.2;
     letter-spacing: 1px;
     font-weight: bold;
     color: ${white};
@@ -265,8 +206,8 @@ const IconWrapper = styled.div`
 `;
 
 const QRWrapper = styled.div`
-    width: 220px;
-    height: 220px;
+    width: min(220px, 100%);
+    aspect-ratio: 1;
     display: flex;
     align-items: center;
     justify-content: center;

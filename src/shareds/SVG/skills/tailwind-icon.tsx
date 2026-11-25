@@ -1,6 +1,6 @@
 import * as React from "react";
 
-const TailwindIcon = (props: any) => (
+const TailwindIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <svg
         width='800px'
         height='800px'

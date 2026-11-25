@@ -1,5 +1,5 @@
 import * as React from "react";
-const CloudeSvg = (props: any) => (
+const CloudeSvg = (props: React.SVGProps<SVGSVGElement>) => (
     <svg
         width={82}
         height={80}

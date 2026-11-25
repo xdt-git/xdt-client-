@@ -4,9 +4,7 @@ import React, { useState } from "react";
 import { Title } from "src/shareds/Ui-Kit/title";
 import styled from "styled-components";
 import { currentWhite } from "src/shareds/Const/colors";
-import ProjectUpperLine from "src/shareds/SVG/backgroundLines/project/project-upper-line";
-import ProjectMiddleLine from "src/shareds/SVG/backgroundLines/project/project-middle-line";
-import ProjectLowerLine from "src/shareds/SVG/backgroundLines/project/project-lower-line";
+import { BackgroundLines } from "src/shareds/Ui-Kit/background-lines";
 import HtmlIcon from "src/shareds/SVG/skills/html-icon";
 // Импорты SVG иконок
 import CssIcon from "src/shareds/SVG/skills/css-icon";
@@ -68,31 +66,18 @@ const ProjectPage: React.FC = () => {
 
     return (
         <PageContainer>
-            {/* Фоновые линии */}
-            <BackgroundLines>
-                <UpperLineContainer>
-                    <ProjectUpperLine />
-                </UpperLineContainer>
-
-                <MiddleLineContainer>
-                    <ProjectMiddleLine />
-                </MiddleLineContainer>
-
-                <LowerLineContainer>
-                    <ProjectLowerLine />
-                </LowerLineContainer>
-            </BackgroundLines>
+            <BackgroundLines variant='projects' />
 
             {/* Верхняя плашка с табами */}
             <TabsContainer>
                 <Tab
-                    $active={activeTab === tabs[0]}
+                    $active={activeTab === "projects"}
                     onClick={() => setActiveTab("projects")}
                 >
                     {tabs[0]}
                 </Tab>
                 <Tab
-                    $active={activeTab === tabs[1]}
+                    $active={activeTab === "skills"}
                     onClick={() => setActiveTab("skills")}
                 >
                     {tabs[1]}
@@ -166,56 +151,17 @@ const getSkillCategory = (skillName: string): string => {
 const PageContainer = styled.div`
     position: relative;
     min-height: 100vh;
-    padding: 40px 40px 0px 40px;
+    padding: clamp(16px, 3vw, 40px) clamp(16px, 3vw, 40px) 0;
+    box-sizing: border-box;
     background: #0a0a0a;
     color: ${currentWhite};
     overflow-x: hidden;
 `;
 
-// Контейнер для всех фоновых линий
-const BackgroundLines = styled.div`
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: 10;
-    pointer-events: none;
-`;
-
-// Верхняя линия - от левого верхнего угла, тянется вправо и вниз
-const UpperLineContainer = styled.div`
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: auto;
-    z-index: -1;
-    pointer-events: none;
-`;
-
-// Средняя линия - по центру экрана, диагональ
-const MiddleLineContainer = styled.div`
-    position: fixed;
-    bottom: -5px;
-    right: 0;
-    width: auto;
-    z-index: -1;
-    pointer-events: none;
-`;
-
-// Нижняя линия - от правого нижнего угла, тянется влево и вверх
-const LowerLineContainer = styled.div`
-    position: fixed;
-    bottom: -5px;
-    right: 0;
-    width: auto;
-    z-index: -1;
-    pointer-events: none;
-`;
-
 const Reversion = styled.div`
     width: 100%;
-    height: 100%;
+    min-height: 50vh;
+    text-align: center;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -234,14 +180,14 @@ const TabsContainer = styled.div`
     z-index: 20;
     display: flex;
     justify-content: space-evenly;
-    gap: -30px;
-    margin-top: 40px;
+    gap: 16px;
+    margin-top: clamp(16px, 3vw, 40px);
     padding-top: 10px;
 `;
 
 const Tab = styled.button<{ $active: boolean }>`
-    width: 365px;
-    font-size: 46px;
+    width: clamp(140px, 25vw, 365px);
+    font-size: clamp(22px, 3.2vw, 46px);
     border: none;
     border-radius: 60px;
     background-color: rgba(255, 255, 255, 0.2);
@@ -335,9 +281,9 @@ const SkillsGrid = styled.div`
     position: relative;
     z-index: 20;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 25px;
-    padding: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(min(180px, 40vw), 1fr));
+    gap: clamp(12px, 2vw, 25px);
+    padding: clamp(8px, 2vw, 20px) 0;
 `;
 
 const SkillCard = styled.div`

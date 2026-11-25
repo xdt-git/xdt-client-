@@ -1,6 +1,20 @@
 import * as React from "react";
 
-const StyledComponentsIcon = (props: any) => {
+/** Colors of the icon parts can be overridden. */
+type StyledComponentsIconProps = React.SVGProps<SVGSVGElement> &
+    Partial<Record<
+        | "brushColor"
+        | "rightTagsColor"
+        | "leftTagsColor"
+        | "centerFingersColor"
+        | "fingerDetailsColor"
+        | "lowerBrushColor"
+        | "finalBrushColor"
+        | "handleColor",
+        string
+    >>;
+
+const StyledComponentsIcon = (props: StyledComponentsIconProps) => {
     const {
         brushColor = "#e100ff",
         rightTagsColor = "#ffffff",

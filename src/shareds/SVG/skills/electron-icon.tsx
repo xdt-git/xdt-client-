@@ -1,5 +1,5 @@
 import * as React from "react";
-const ElectronIcon = (props: any) => (
+const ElectronIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <svg
         width='800px'
         height='800px'

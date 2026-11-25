@@ -2,7 +2,6 @@
 
 import React from "react";
 import styled from "styled-components";
-import { WelcomePageConfig } from "../Const/styles";
 import {
     yellowGradient,
     yellow,
@@ -35,10 +34,7 @@ const OuterGlow = styled.div<{ $isLink?: boolean }>`
         0 -3px 7px ${greenGradient},
         0 3px 7px ${yellowGradient};
     filter: blur(2px);
-    border-radius: ${({ $isLink }) =>
-        $isLink
-            ? `${WelcomePageConfig.COMPUTER[1920]?.linkButtonCorner || 100}px`
-            : `${WelcomePageConfig.COMPUTER[1920]?.continueButtonCorner || 12}px`};
+    border-radius: ${({ $isLink }) => ($isLink ? "100px" : "12px")};
     z-index: 1;
 `;
 
@@ -46,10 +42,7 @@ const InnerGlow = styled.div<{ $isLink?: boolean }>`
     position: absolute;
     width: 100%;
     height: 100%;
-    border-radius: ${({ $isLink }) =>
-        $isLink
-            ? `${WelcomePageConfig.COMPUTER[1920]?.linkButtonCorner || 100}px`
-            : `${WelcomePageConfig.COMPUTER[1920]?.continueButtonCorner || 12}px`};
+    border-radius: ${({ $isLink }) => ($isLink ? "100px" : "12px")};
     box-shadow:
         inset -3px 0 7px ${greenGradient},
         inset 3px 0 7px ${yellowGradient},
@@ -69,13 +62,15 @@ const ButtonContainer = styled.div<{ $isLink?: boolean }>`
     align-items: center;
 
     width: ${({ $isLink }) =>
-        $isLink
-            ? `${WelcomePageConfig.COMPUTER[1920]?.linkButtonSize || 75}px`
-            : `${WelcomePageConfig.COMPUTER[1920]?.continueButtonWidth || 400}px`};
+        $isLink ? "clamp(56px, 6vw, 95px)" : "clamp(240px, 24vw, 400px)"};
     height: ${({ $isLink }) =>
-        $isLink
-            ? `${WelcomePageConfig.COMPUTER[1920]?.linkButtonSize || 75}px`
-            : `${WelcomePageConfig.COMPUTER[1920]?.continueButtonHeight || 80}px`};
+        $isLink ? "clamp(56px, 6vw, 95px)" : "clamp(56px, 5.5vw, 80px)"};
+
+    /* Icons inside round link buttons follow the button size. */
+    svg {
+        width: 78%;
+        height: 78%;
+    }
 
     &:hover ${OuterGlow} {
         box-shadow:
@@ -114,48 +109,9 @@ const StyledButton = styled.button<{ $isLink?: boolean }>`
     align-items: center;
     transition: all 0.3s ease;
 
-    font-size: ${WelcomePageConfig.COMPUTER[1920]?.continueButtonTextSize ||
-    40}px;
-    font-weight: ${WelcomePageConfig.COMPUTER[1920]?.continueButtonTextWeight ||
-    400};
-    border-radius: ${({ $isLink }) =>
-        $isLink
-            ? `${WelcomePageConfig.COMPUTER[1920]?.linkButtonCorner || 100}px`
-            : `${WelcomePageConfig.COMPUTER[1920]?.continueButtonCorner || 12}px`};
-    @media (max-width: 1533px) {
-        border-radius: ${WelcomePageConfig.LAPTOP[1536]?.continueButtonCorner ||
-        11}px;
-        font-size: ${WelcomePageConfig.LAPTOP[1536]?.continueButtonTextSize ||
-        38}px;
-    }
-
-    @media (max-width: 1363px) {
-        border-radius: ${WelcomePageConfig.LAPTOP[1366]?.continueButtonCorner ||
-        10}px;
-        font-size: ${WelcomePageConfig.LAPTOP[1366]?.continueButtonTextSize ||
-        36}px;
-    }
-
-    @media (max-width: 1280px) {
-        border-radius: ${WelcomePageConfig.LAPTOP[1280]?.continueButtonCorner ||
-        9}px;
-        font-size: ${WelcomePageConfig.LAPTOP[1280]?.continueButtonTextSize ||
-        34}px;
-    }
-
-    @media (max-width: 768px) {
-        border-radius: ${WelcomePageConfig.TABLET[768]?.continueButtonCorner ||
-        8}px;
-        font-size: ${WelcomePageConfig.TABLET[768]?.continueButtonTextSize ||
-        30}px;
-    }
-
-    @media (max-width: 480px) {
-        border-radius: ${WelcomePageConfig.MOBILE[428]?.continueButtonCorner ||
-        7}px;
-        font-size: ${WelcomePageConfig.MOBILE[428]?.continueButtonTextSize ||
-        28}px;
-    }
+    font-size: clamp(22px, 2.4vw, 40px);
+    font-weight: 400;
+    border-radius: ${({ $isLink }) => ($isLink ? "100px" : "12px")};
 
     &:disabled {
         opacity: 0.6;

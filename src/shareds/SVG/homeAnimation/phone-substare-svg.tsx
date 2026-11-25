@@ -1,6 +1,6 @@
 import * as React from "react";
 
-const PhoneSubstrateSvg = (props: any) => (
+const PhoneSubstrateSvg = (props: React.SVGProps<SVGSVGElement>) => (
     <svg
         width={169}
         height={38}
