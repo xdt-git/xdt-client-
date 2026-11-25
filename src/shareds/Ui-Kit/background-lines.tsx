@@ -172,6 +172,16 @@ export const BackgroundLines: React.FC<{ variant: BackgroundVariant }> = ({ vari
                             fill='none'
                             filter={`url(#${filterId})`}
                         />
+                        {/* Thin crisp line along the glow; shown only where the theme asks (light). */}
+                        <path
+                            d={line.d}
+                            transform={line.transform}
+                            stroke={`url(#${gradientId})`}
+                            strokeWidth={6}
+                            strokeLinecap='round'
+                            fill='none'
+                            style={{ opacity: "var(--line-core-opacity)" }}
+                        />
                     </g>
                 );
             })}

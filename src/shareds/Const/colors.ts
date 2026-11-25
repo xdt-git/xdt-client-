@@ -3,10 +3,11 @@ export const black: string = "rgba(18, 18, 23, 1)";
 export const white: string = "var(--color-text)";
 export const currentWhite: string = "var(--color-text)";
 
-export const yellow: string = "rgba(229, 234, 72, 1)";
+/** Accent pair (gradients, active states); green-yellow in dark, indigo-sky in light (globals.css). */
+export const yellow: string = "var(--accent-b)";
 /** Neon edge of round buttons; a neutral shadow in the light theme (globals.css). */
 export const yellowGradient: string = "var(--glow-yellow)";
-export const green: string = "rgba(69, 226, 55, 1)";
+export const green: string = "var(--accent-a)";
 export const greenOpasity = "rgba(134, 161, 131, 0.3)";
 export const paleGreen = "rgba(59, 84, 71,0.9)";
 export const greenGradient: string = "var(--glow-green)";

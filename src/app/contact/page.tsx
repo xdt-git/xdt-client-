@@ -165,9 +165,8 @@ const Card = styled.a`
 
     &:hover {
         transform: translateY(-5px);
-        border-color: #00ff00;
-        box-shadow: 0 8px 32px rgb(208, 255, 0);
-        background: rgba(255, 255, 255, 0.1);
+        border-color: var(--color-accent);
+        box-shadow: 0 8px 32px var(--color-card-shadow);
     }
 `;
 const CardHeader = styled.div`
@@ -201,7 +200,7 @@ const IconWrapper = styled.div`
 
     ${Card}:hover & svg {
         transform: scale(1.1);
-        filter: drop-shadow(0 0 8px rgba(0, 255, 0, 0.5));
+        filter: drop-shadow(0 0 8px var(--color-card-shadow));
     }
 `;
 
@@ -219,7 +218,7 @@ const QRWrapper = styled.div`
     }
 
     ${Card}:hover img {
-        filter: drop-shadow(0 0 8px rgba(0, 255, 0, 0.5));
+        filter: drop-shadow(0 0 8px var(--color-card-shadow));
     }
 `;
 

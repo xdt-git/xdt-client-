@@ -27,11 +27,16 @@
     --color-border: rgba(255, 255, 255, 0.15);
     --color-accent: #00ff00;
     --color-card-shadow: rgba(69, 226, 55, 0.15);
+    --accent-a: #45e237;
+    --accent-b: #e5ea48;
+    /* Text on an accent gradient. */
+    --color-on-accent: #0a0a0a;
     /* Background lines and the neon edge of round buttons. */
     --line-yellow: #e5ea48;
     --line-green: #45e237;
     --glow-yellow: rgba(229, 234, 72, 0.25);
     --glow-green: rgba(69, 226, 55, 0.25);
+    --line-core-opacity: 0;
     color-scheme: dark;
 }
 
@@ -42,11 +47,16 @@
     --color-card: #ffffff;
     --color-border: rgba(18, 18, 23, 0.15);
     /* Darker green: #00ff00 is unreadable on a light background. */
-    --color-accent: #1f9d16;
-    --color-card-shadow: rgba(18, 18, 23, 0.1);
-    /* Deeper tones: the dark theme's pale yellow-green vanishes on a light background. */
-    --line-yellow: #d9c400;
-    --line-green: #1fb31a;
+    --color-accent: #4f46e5;
+    --color-card-shadow: rgba(79, 70, 229, 0.14);
+    /* Light theme: an indigo to sky palette instead of the neon green-yellow. */
+    --accent-a: #4f46e5;
+    --accent-b: #0ea5e9;
+    --color-on-accent: #ffffff;
+    --line-yellow: #38bdf8;
+    --line-green: #6366f1;
+    /* On a light background the soft glow alone is too faint: add its crisp middle line. */
+    --line-core-opacity: 0.55;
     /* A soft shadow instead of the neon edge. */
     --glow-yellow: rgba(18, 18, 23, 0.1);
     --glow-green: rgba(18, 18, 23, 0.1);

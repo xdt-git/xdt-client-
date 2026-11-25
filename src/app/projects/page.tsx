@@ -265,7 +265,7 @@ const Tab = styled.button<{ $active: boolean }>`
     border: none;
     border-radius: 999px;
     background: transparent;
-    color: ${({ $active }) => ($active ? "#0a0a0a" : currentWhite)};
+    color: ${({ $active }) => ($active ? "var(--color-on-accent)" : currentWhite)};
     font-size: clamp(16px, 1.4vw, 18px);
     font-weight: 600;
     cursor: pointer;
@@ -387,7 +387,7 @@ const ProjectLink = styled.a`
     padding: 12px 22px;
     border-radius: 12px;
     background: linear-gradient(90deg, ${green}, ${yellow});
-    color: #0a0a0a;
+    color: var(--color-on-accent);
     font-weight: 700;
     text-decoration: none;
     transition:
