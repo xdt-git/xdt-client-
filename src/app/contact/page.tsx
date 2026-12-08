@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { Title } from "src/shareds/Ui-Kit/title";
 import styled from "styled-components";
-import { currentWhite, green, inactive, white, yellow } from "src/shareds/Const/colors";
+import { black, currentWhite, green, inactive, white, yellow } from "src/shareds/Const/colors";
 import { BackgroundLines } from "src/shareds/Ui-Kit/background-lines";
 import TgQr from "src/shareds/SVG/QR-code/tg";
 
@@ -20,6 +20,7 @@ import SteamSvg from "src/shareds/SVG/global/steam";
 import InstagramSvg from "src/shareds/SVG/global/instagram";
 import InstagramQr from "src/shareds/SVG/QR-code/instagram";
 import LinkedInQr from "src/shareds/SVG/QR-code/linked-in";
+import Scribble from "src/shareds/SVG/global/scribble";
 
 const ProjectPage: React.FC = () => {
     const cardData = [
@@ -103,6 +104,12 @@ const ProjectPage: React.FC = () => {
 
                             <QRWrapper>
                                 <card.Qr />
+                                {!card.link && (
+                                    <InactiveMark>
+                                        <Scribble />
+                                        <card.icon />
+                                    </InactiveMark>
+                                )}
                             </QRWrapper>
                             <CardAction>{card.link ? "Открыть →" : "Недоступно"}</CardAction>
                         </Card>
@@ -161,7 +168,7 @@ const CardContainer = styled.div`
 `;
 
 // Glass card like the skills tiles: the accent edge lights up on hover.
-// Without a link (no href) it is inactive: no hover, gray badge, crossed-out QR.
+// Without a link (no href) it is inactive: no hover, gray badge, scribbled-over QR.
 const Card = styled.a`
     position: relative;
     display: flex;
@@ -279,18 +286,26 @@ const QRWrapper = styled.div`
     ${Card}:not([href]) & img {
         filter: var(--qr-inactive-filter);
     }
+`;
 
-    /* The cross leaves the middle free, so the network icon stays visible. */
-    ${Card}:not([href]) &::after {
-        content: "";
+// A marker line over the QR of an inactive card, with the network icon on top.
+const InactiveMark = styled.div`
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: ${black};
+
+    svg {
         position: absolute;
-        inset: 12px;
-        background:
-            linear-gradient(45deg, transparent calc(50% - 3px), ${inactive} calc(50% - 2px) calc(50% + 2px), transparent calc(50% + 3px)),
-            linear-gradient(-45deg, transparent calc(50% - 3px), ${inactive} calc(50% - 2px) calc(50% + 2px), transparent calc(50% + 3px));
-        -webkit-mask: radial-gradient(circle, transparent 28px, #000 29px);
-        mask: radial-gradient(circle, transparent 28px, #000 29px);
-        pointer-events: none;
+        width: 24%;
+        height: 24%;
+    }
+
+    svg:first-child {
+        width: 100%;
+        height: 100%;
     }
 `;
 

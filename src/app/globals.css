@@ -42,7 +42,7 @@
     /* Contact QR codes: their own tile and colors per theme. */
     --color-qr-tile: rgba(255, 255, 255, 0.06);
     --qr-filter: none;
-    /* A contact without a link: faded code under a red cross. */
+    /* A contact without a link: faded code under a marker line, red label. */
     --qr-inactive-filter: grayscale(1) brightness(0.6);
     --color-inactive: #ff5a5a;
     color-scheme: dark;
