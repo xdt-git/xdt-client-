@@ -12,7 +12,7 @@ import GitHubSVG from "src/shareds/SVG/global/github";
 
 const WelcomePage: React.FC = () => {
     const title = ["Welcome", "to", "my"];
-    const gradientTitle = ["Portfolio", "Website"];
+    const gradientTitle = ["Personal", "Website"];
 
     const links = [
         {
@@ -63,8 +63,8 @@ const WelcomePage: React.FC = () => {
                         ))}
                     </TitleRow>
 
-                    {/* === 3. Portfolio + Website (поочерёдно снизу вверх) === */}
-                    <TitleRow as={motion.span} variants={portfolioContainer}>
+                    {/* === 3. Personal + Website (поочерёдно снизу вверх) === */}
+                    <TitleRow as={motion.span} variants={gradientContainer}>
                         <motion.span variants={fadeFromBottom}>
                             <Title as='span' text={`${gradientTitle[0]} `} isGradient />
                         </motion.span>
@@ -112,8 +112,8 @@ const textContainer = {
     }
 };
 
-// Portfolio / Website: снизу вверх
-const portfolioContainer = {
+// Personal / Website: снизу вверх
+const gradientContainer = {
     hidden: {},
     visible: {
         transition: { staggerChildren: 0.2, delayChildren: 0.4 }
