@@ -2,7 +2,7 @@ import * as React from "react";
 
 const SteamSvg = (props: React.SVGProps<SVGSVGElement>) => (
     <svg
-        fill='#ffffff'
+        fill='currentColor'
         width='800px'
         height='800px'
         viewBox='0 0 32 32'

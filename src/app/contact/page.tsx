@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { Title } from "src/shareds/Ui-Kit/title";
 import styled from "styled-components";
-import { currentWhite, green, white, yellow } from "src/shareds/Const/colors";
+import { currentWhite, green, inactive, white, yellow } from "src/shareds/Const/colors";
 import { BackgroundLines } from "src/shareds/Ui-Kit/background-lines";
 import TgQr from "src/shareds/SVG/QR-code/tg";
 
@@ -19,6 +19,7 @@ import LinkedIn from "src/shareds/SVG/global/linked-in";
 import SteamSvg from "src/shareds/SVG/global/steam";
 import InstagramSvg from "src/shareds/SVG/global/instagram";
 import InstagramQr from "src/shareds/SVG/QR-code/instagram";
+import LinkedInQr from "src/shareds/SVG/QR-code/linked-in";
 
 const ProjectPage: React.FC = () => {
     const cardData = [
@@ -47,8 +48,9 @@ const ProjectPage: React.FC = () => {
             id: 4,
             name: "LinkedIn",
             icon: LinkedIn,
-            link: "https://github.com",
-            Qr: TgChannelQR
+            // No profile yet: a card without a link is shown as inactive.
+            link: undefined,
+            Qr: LinkedInQr
         },
         {
             id: 5,
@@ -102,7 +104,7 @@ const ProjectPage: React.FC = () => {
                             <QRWrapper>
                                 <card.Qr />
                             </QRWrapper>
-                            <CardAction>Открыть →</CardAction>
+                            <CardAction>{card.link ? "Открыть →" : "Недоступно"}</CardAction>
                         </Card>
                     ))}
                 </CardContainer>
@@ -159,6 +161,7 @@ const CardContainer = styled.div`
 `;
 
 // Glass card like the skills tiles: the accent edge lights up on hover.
+// Without a link (no href) it is inactive: no hover, gray badge, crossed-out QR.
 const Card = styled.a`
     position: relative;
     display: flex;
@@ -195,7 +198,11 @@ const Card = styled.a`
         pointer-events: none;
     }
 
-    &:hover {
+    &:not([href]) {
+        cursor: not-allowed;
+    }
+
+    &[href]:hover {
         transform: translateY(-4px);
         box-shadow: 0 18px 40px var(--color-card-shadow);
 
@@ -238,13 +245,18 @@ const IconWrapper = styled.div`
         height: 60%;
     }
 
-    ${Card}:hover & {
+    ${Card}[href]:hover & {
         transform: rotate(-6deg) scale(1.06);
+    }
+
+    ${Card}:not([href]) & {
+        filter: grayscale(1) brightness(0.75);
     }
 `;
 
 // QR on its own light tile, so it scans well in both themes.
 const QRWrapper = styled.div`
+    position: relative;
     width: min(200px, 100%);
     aspect-ratio: 1;
     padding: 12px;
@@ -260,8 +272,25 @@ const QRWrapper = styled.div`
         transition: transform 0.3s ease;
     }
 
-    ${Card}:hover & img {
+    ${Card}[href]:hover & img {
         transform: scale(1.03);
+    }
+
+    ${Card}:not([href]) & img {
+        filter: var(--qr-inactive-filter);
+    }
+
+    /* The cross leaves the middle free, so the network icon stays visible. */
+    ${Card}:not([href]) &::after {
+        content: "";
+        position: absolute;
+        inset: 12px;
+        background:
+            linear-gradient(45deg, transparent calc(50% - 3px), ${inactive} calc(50% - 2px) calc(50% + 2px), transparent calc(50% + 3px)),
+            linear-gradient(-45deg, transparent calc(50% - 3px), ${inactive} calc(50% - 2px) calc(50% + 2px), transparent calc(50% + 3px));
+        -webkit-mask: radial-gradient(circle, transparent 28px, #000 29px);
+        mask: radial-gradient(circle, transparent 28px, #000 29px);
+        pointer-events: none;
     }
 `;
 
@@ -272,7 +301,12 @@ const CardAction = styled.span`
     opacity: 0.7;
     transition: opacity 0.3s ease;
 
-    ${Card}:hover & {
+    ${Card}[href]:hover & {
+        opacity: 1;
+    }
+
+    ${Card}:not([href]) & {
+        color: ${inactive};
         opacity: 1;
     }
 `;

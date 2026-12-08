@@ -11,6 +11,8 @@ export const green: string = "var(--accent-a)";
 export const greenOpasity = "rgba(134, 161, 131, 0.3)";
 export const paleGreen = "rgba(59, 84, 71,0.9)";
 export const greenGradient: string = "var(--glow-green)";
+/** Marks what is not available yet (globals.css). */
+export const inactive: string = "var(--color-inactive)";
 
 export const blue: string = "rgba(64, 0, 255, 1)";
 export const pink: string = "rgba(255, 0, 251, 1)";

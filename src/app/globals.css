@@ -42,6 +42,9 @@
     /* Contact QR codes: their own tile and colors per theme. */
     --color-qr-tile: rgba(255, 255, 255, 0.06);
     --qr-filter: none;
+    /* A contact without a link: faded code under a red cross. */
+    --qr-inactive-filter: grayscale(1) brightness(0.6);
+    --color-inactive: #ff5a5a;
     color-scheme: dark;
 }
 
@@ -66,6 +69,8 @@
     --color-qr-tile: #ffffff;
     /* Turns the green-yellow QR gradient into the indigo-sky palette. */
     --qr-filter: hue-rotate(130deg) saturate(1.3) brightness(0.85);
+    --qr-inactive-filter: grayscale(1) opacity(0.55);
+    --color-inactive: #d92d2d;
     /* A soft shadow instead of the neon edge. */
     --glow-yellow: rgba(18, 18, 23, 0.1);
     --glow-green: rgba(18, 18, 23, 0.1);
