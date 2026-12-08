@@ -9,11 +9,8 @@ import { Title } from "src/shareds/Ui-Kit/title";
 import { BackgroundLines } from "src/shareds/Ui-Kit/background-lines";
 import UserSVG from "src/shareds/SVG/user";
 import GitHubSVG from "src/shareds/SVG/global/github";
-import { useRouter } from "next/navigation";
 
 const WelcomePage: React.FC = () => {
-    const router = useRouter();
-
     const title = ["Welcome", "to", "my"];
     const gradientTitle = ["Portfolio", "Website"];
 
@@ -26,16 +23,14 @@ const WelcomePage: React.FC = () => {
         {
             label: "Обо мне",
             icon: <UserSVG />,
-            onClick: () => router.push("/home") // НАВИГАЦИЯ НА /home
+            href: "/home"
         },
         {
             label: "Проекты",
             icon: <CodeSVG />,
-            onClick: () => router.push("/projects") // НАВИГАЦИЯ НА /projects
+            href: "/projects"
         }
     ];
-
-    const handleButtonClick = () => router.push("/home");
 
     return (
         <MainContainer>
@@ -51,13 +46,7 @@ const WelcomePage: React.FC = () => {
                 <LinksRow as={motion.div} variants={linksContainer}>
                     {links.map((link, idx) => (
                         <motion.div key={idx} variants={fadedLink}>
-                            <LinkButton
-                                label={link.label}
-                                onClick={
-                                    link.onClick ||
-                                    (() => window.open(link.href, "_blank"))
-                                }
-                            >
+                            <LinkButton label={link.label} href={link.href}>
                                 {link.icon}
                             </LinkButton>
                         </motion.div>
@@ -66,31 +55,28 @@ const WelcomePage: React.FC = () => {
 
                 {/* === 2. Welcome to my (в строку, поочерёдно слева направо) === */}
                 <TextContainer>
-                    <TitleRow as={motion.div} variants={textContainer}>
+                    <TitleRow as={motion.span} variants={textContainer}>
                         {title.map((word, idx) => (
-                            <motion.div key={idx} variants={fadeFromLeft}>
-                                <StyledTitle text={word} isGradient={false} />
-                            </motion.div>
+                            <motion.span key={idx} variants={fadeFromLeft}>
+                                <Title as='span' text={`${word} `} isGradient={false} />
+                            </motion.span>
                         ))}
                     </TitleRow>
 
                     {/* === 3. Portfolio + Website (поочерёдно снизу вверх) === */}
-                    <TitleRow as={motion.div} variants={portfolioContainer}>
-                        <motion.div variants={fadeFromBottom}>
-                            <Title text={gradientTitle[0]} isGradient />
-                        </motion.div>
-                        <motion.div variants={fadeFromBottomDelayed}>
-                            <Title text={gradientTitle[1]} isGradient />
-                        </motion.div>
+                    <TitleRow as={motion.span} variants={portfolioContainer}>
+                        <motion.span variants={fadeFromBottom}>
+                            <Title as='span' text={`${gradientTitle[0]} `} isGradient />
+                        </motion.span>
+                        <motion.span variants={fadeFromBottomDelayed}>
+                            <Title as='span' text={gradientTitle[1]} isGradient />
+                        </motion.span>
                     </TitleRow>
                 </TextContainer>
 
                 {/* === 4. Кнопка (появляется последней, как есть) === */}
                 <motion.div variants={fadeInButton}>
-                    <NextPageButton
-                        label='dabeiteec.app'
-                        onClick={handleButtonClick}
-                    />
+                    <NextPageButton label='dabeiteec.app' href='/home' />
                 </motion.div>
             </MainContent>
 
@@ -197,16 +183,12 @@ const MainContent = styled.div`
     text-align: center;
 `;
 
-const StyledTitle = styled(Title)`
-    margin: 0;
-    display: inline-block;
-`;
-
-const TextContainer = styled.div`
+// The whole phrase is the page's one h1.
+const TextContainer = styled.h1`
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-bottom: clamp(24px, 5vh, 50px);
+    margin: 0 0 clamp(24px, 5vh, 50px);
 `;
 
 const LinksRow = styled.div`

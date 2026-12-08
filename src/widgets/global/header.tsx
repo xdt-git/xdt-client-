@@ -3,10 +3,10 @@
 import React, { useState, useEffect } from "react";
 import styled from "styled-components";
 import { white, green } from "src/shareds/Const/colors";
-import { useRouter, usePathname } from "next/navigation";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const Header: React.FC = () => {
-    const router = useRouter();
     const pathname = usePathname();
 
     const headerTitles = [
@@ -34,10 +34,8 @@ const Header: React.FC = () => {
         item => item.title === activeTab
     );
 
-    const handleNavigation = (title: string, path: string) => {
-        router.push(path);
-        setActiveTab(title);
-    };
+    // На странице приветствия шапки нет
+    if (pathname.startsWith("/welcome")) return null;
 
     return (
         <StyledHeader>
@@ -52,7 +50,8 @@ const Header: React.FC = () => {
                     <StyledNav
                         key={item.title}
                         $isActive={activeTab === item.title}
-                        onClick={() => handleNavigation(item.title, item.path)}
+                        href={item.path}
+                        onClick={() => setActiveTab(item.title)}
                         $itemIndex={index}
                         $totalItems={headerTitles.length}
                     >
@@ -76,18 +75,19 @@ const StyledHeader = styled.header`
     position: relative;
 `;
 
-const LineContainer = styled.div`
+const LineContainer = styled.nav`
     display: flex;
     gap: clamp(20px, 6vw, 120px);
     position: relative;
 `;
 
-const StyledNav = styled.nav<{
+const StyledNav = styled(Link)<{
     $isActive: boolean;
     $itemIndex: number;
     $totalItems: number;
 }>`
     background-color: transparent;
+    text-decoration: none;
     color: ${({ $isActive }) => ($isActive ? green : white)};
     cursor: pointer;
     font-size: clamp(16px, 1.4vw, 20px);

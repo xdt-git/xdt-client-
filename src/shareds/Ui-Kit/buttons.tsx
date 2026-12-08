@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import styled from "styled-components";
 import {
     yellowGradient,
@@ -12,17 +13,14 @@ import {
 
 interface ButtonProps {
     label: string;
-    onClick?: () => void;
-    type?: "button";
-    disabled?: boolean;
+    href: string;
 }
 interface LinkButtonProps {
     children: React.ReactNode;
     /** What the icon button does, for screen readers (it has no visible text). */
     label: string;
-    onClick?: () => void;
-    type?: "button";
-    disabled?: boolean;
+    /** A page of the site, or another site (opens in a new tab). */
+    href: string;
 }
 const OuterGlow = styled.div<{ $isLink?: boolean }>`
     position: absolute;
@@ -93,9 +91,11 @@ const ButtonContainer = styled.div<{ $isLink?: boolean }>`
     }
 `;
 
-const StyledButton = styled.button<{ $isLink?: boolean }>`
+const StyledButton = styled(Link)<{ $isLink?: boolean }>`
     position: absolute;
     margin: 0;
+    padding: 1px 6px;
+    box-sizing: border-box;
     width: 100%;
     height: 100%;
     flex: 1;
@@ -104,6 +104,7 @@ const StyledButton = styled.button<{ $isLink?: boolean }>`
     background: transparent;
     border: none;
     color: ${white};
+    text-decoration: none;
     cursor: pointer;
     z-index: 2;
     display: flex;
@@ -114,11 +115,6 @@ const StyledButton = styled.button<{ $isLink?: boolean }>`
     font-size: clamp(22px, 2.4vw, 40px);
     font-weight: 400;
     border-radius: ${({ $isLink }) => ($isLink ? "100px" : "12px")};
-
-    &:disabled {
-        opacity: 0.6;
-        cursor: not-allowed;
-    }
 `;
 
 const ButtonText = styled.span`
@@ -127,16 +123,11 @@ const ButtonText = styled.span`
     text-shadow: 0 0 10px rgb(255, 255, 255);
 `;
 
-export const NextPageButton: React.FC<ButtonProps> = ({
-    label,
-    onClick,
-    type = "button",
-    disabled = false
-}) => {
+export const NextPageButton: React.FC<ButtonProps> = ({ label, href }) => {
     return (
         <ButtonContainer>
             <OuterGlow />
-            <StyledButton type={type} onClick={onClick} disabled={disabled}>
+            <StyledButton href={href}>
                 <InnerGlow />
                 <ButtonText>{label}</ButtonText>
             </StyledButton>
@@ -144,20 +135,16 @@ export const NextPageButton: React.FC<ButtonProps> = ({
     );
 };
 
-export const LinkButton: React.FC<LinkButtonProps> = ({
-    children,
-    label,
-    onClick,
-    type = "button",
-    disabled = false
-}) => {
+export const LinkButton: React.FC<LinkButtonProps> = ({ children, label, href }) => {
+    const isExternal = href.startsWith("http");
+
     return (
         <ButtonContainer $isLink={true}>
             <OuterGlow $isLink={true} />
             <StyledButton
-                type={type}
-                onClick={onClick}
-                disabled={disabled}
+                href={href}
+                target={isExternal ? "_blank" : undefined}
+                rel={isExternal ? "noopener noreferrer" : undefined}
                 $isLink={true}
                 aria-label={label}
                 title={label}
